@@ -1,11 +1,21 @@
+from contextlib import asynccontextmanager
+
 from fastapi import Depends, FastAPI, HTTPException
 from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 
-from app.database import get_db
+from app import models  # noqa: F401 - registers User model with Base.metadata
+from app.database import Base, engine, get_db
 
-app = FastAPI(title="DailyHabit")
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    Base.metadata.create_all(bind=engine)
+    yield
+
+
+app = FastAPI(title="DailyHabit", lifespan=lifespan)
 
 
 @app.get("/health")
