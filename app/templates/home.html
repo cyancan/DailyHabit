@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DailyHabit</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      max-width: 480px;
+      margin: 4rem auto;
+      padding: 0 1rem;
+      color: #111827;
+    }
+    .card {
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 1.5rem;
+    }
+    a.btn, button.btn {
+      display: inline-block;
+      padding: 0.6rem 1rem;
+      border-radius: 6px;
+      background: #111827;
+      color: #ffffff;
+      text-decoration: none;
+      border: none;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+    .muted {
+      color: #4b5563;
+      margin-bottom: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>DailyHabit</h1>
+    {% if user %}
+      <p>Signed in as <strong>@{{ user.username }}</strong></p>
+      {% if user.email %}
+        <p class="muted">{{ user.email }}</p>
+      {% endif %}
+      <form method="post" action="/auth/logout">
+        <button class="btn" type="submit">Log out</button>
+      </form>
+    {% else %}
+      <p class="muted">Track your daily GitHub coding habit.</p>
+      <a class="btn" href="/auth/login">Log in with GitHub</a>
+    {% endif %}
+  </main>
+</body>
+</html>
